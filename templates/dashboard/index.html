@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard | ExpenseEase{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><h1>Financial Overview</h1><p class="text-muted">Track income and spending at a glance.</p></div>
+    <a class="btn btn-primary" href="{% url 'transactions:create' %}">+ Add Transaction</a>
+</div>
+<div class="row g-3 summary-cards">
+    <div class="col-md-6 col-xl"><div class="card metric-card income"><span>Total Income</span><h3>{{ total_income }}</h3></div></div>
+    <div class="col-md-6 col-xl"><div class="card metric-card expense"><span>Total Expenses</span><h3>{{ total_expenses }}</h3></div></div>
+    <div class="col-md-6 col-xl"><div class="card metric-card balance"><span>Current Balance</span><h3>{{ balance }}</h3></div></div>
+    <div class="col-md-6 col-xl"><div class="card metric-card income"><span>This Month Income</span><h3>{{ month_income }}</h3></div></div>
+    <div class="col-md-6 col-xl"><div class="card metric-card expense"><span>This Month Expenses</span><h3>{{ month_expenses }}</h3></div></div>
+</div>
+{% if not recent %}
+<div class="card empty-state"><h3>No transactions yet</h3><p>Add your first income or expense to start tracking.</p><a class="btn btn-primary" href="{% url 'transactions:create' %}">Add transaction</a></div>
+{% else %}
+<div class="row g-3 mt-1">
+    <div class="col-lg-8"><div class="card chart-card"><h5>Income vs Expenses</h5><canvas id="monthlyChart"></canvas></div></div>
+    <div class="col-lg-4"><div class="card chart-card"><h5>Expense Categories</h5><canvas id="categoryChart"></canvas></div></div>
+</div>
+<div class="card table-card mt-3">
+    <div class="d-flex justify-content-between"><h5>Recent Transactions</h5><a href="{% url 'transactions:list' %}">View all</a></div>
+    <div class="table-responsive"><table class="table">
+        <thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Type</th><th class="text-end">Amount</th></tr></thead>
+        <tbody>{% for item in recent %}<tr><td>{{ item.date }}</td><td>{{ item.title }}</td><td>{{ item.category.name }}</td><td><span class="badge {{ item.transaction_type }}">{{ item.get_transaction_type_display }}</span></td><td class="text-end">{{ item.amount }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+</div>
+{% endif %}
+{{ monthly_labels|json_script:"monthly-labels" }}
+{{ monthly_income|json_script:"monthly-income" }}
+{{ monthly_expenses|json_script:"monthly-expenses" }}
+{{ category_labels|json_script:"category-labels" }}
+{{ category_values|json_script:"category-values" }}
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

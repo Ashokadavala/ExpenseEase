@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Delete Transaction | ExpenseEase{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h2>Delete transaction?</h2>
+    <p>Are you sure you want to delete <strong>{{ transaction.title }}</strong>?</p>
+    <form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">Delete</button><a class="btn btn-light" href="{% url 'transactions:list' %}">Cancel</a></form>
+</div>
+{% endblock %}

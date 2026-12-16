@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Profile | ExpenseEase{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h2>My Profile</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">First name</label><input class="form-control" name="first_name" value="{{ user.first_name }}"></div>
+            <div class="col-md-6"><label class="form-label">Last name</label><input class="form-control" name="last_name" value="{{ user.last_name }}"></div>
+            <div class="col-md-6"><label class="form-label">Username</label><input class="form-control" value="{{ user.username }}" disabled></div>
+            <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" value="{{ user.email }}"></div>
+        </div>
+        <button class="btn btn-primary mt-3" type="submit">Save changes</button>
+    </form>
+</div>
+{% endblock %}

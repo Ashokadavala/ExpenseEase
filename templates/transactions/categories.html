@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Categories | ExpenseEase{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Categories</h1></div>
+<div class="row g-3">{% for category in categories %}<div class="col-sm-6 col-lg-4"><div class="card category-card"><span class="badge {{ category.category_type }}">{{ category.get_category_type_display }}</span><h5>{{ category.name }}</h5></div></div>{% endfor %}</div>
+{% endblock %}
